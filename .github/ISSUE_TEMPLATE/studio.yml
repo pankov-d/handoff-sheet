@@ -1,0 +1,29 @@
+name: Studio launch request
+description: Get a GitHub update when the offline edition is available.
+title: "Studio launch request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Your GitHub username and this issue will be public.** Do not include an email address, credentials, files or client details. This is a request for one GitHub update when Studio is available. There is no charge and no purchase obligation.
+
+        Studio combines up to 25 exports from the same n8n instance, maps owners, adds branding and produces standalone HTML and Markdown. The planned one-time price is US$35 for one user.
+  - type: dropdown
+    id: need
+    attributes:
+      label: What would help with your handoffs?
+      options:
+        - A single guide for multiple workflows
+        - Assigning owners to accounts
+        - An interactive HTML checklist
+        - Branded guides or Markdown
+        - All of the above
+    validations:
+      required: true
+  - type: checkboxes
+    id: interest
+    attributes:
+      label: Launch notification
+      options:
+        - label: I am interested in Studio at US$35. Notify me in this public issue when it is available.
+          required: true

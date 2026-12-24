@@ -1,0 +1,356 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2213%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%2398aefa%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%2214%22%20height%3D%2217%22%20rx%3D%222.5%22%20fill%3D%22%232453df%22%2F%3E%3Cpath%20d%3D%22m10.5%2010%202.4%202.5%204.7-5%22%20stroke%3D%22white%22%20fill%3D%22none%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E"><title>Handoff Sheet for n8n | Client setup guide</title><meta name="description" content="Turn n8n workflow JSON into a printable setup checklist for your client. Map accounts to nodes and check triggers in your browser. Try a sample, no signup."><style id="style">*{box-sizing:border-box}
+:root{--ink:#142549;--sub:#4c6082;--blue:#204fd3;--line:#cfdaf1;--bg:#f4f8ff;--wash:#e6eeff}
+body{margin:0;color:var(--ink);font:1rem/1.53 "Avenir Next","Segoe UI",Arial,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button,summary,input[type=checkbox]{cursor:pointer}
+button{background:none;border:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;line-height:1.2;padding:0}
+button:disabled{opacity:.55}
+button:hover,.link:hover{color:#1541b5}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6390ff;outline-offset:3px}
+svg{flex-shrink:0}
+.primary,.secondary{padding:14px 21px;border-radius:11px;transition:background .18s;min-height:48px}
+.primary{background:var(--blue);color:white;box-shadow:0 2px 3px #162b6917}
+.primary:hover{background:#123aab;color:white}
+.secondary{background:white;border:1px solid var(--line);color:var(--blue)}
+.link{color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#8ba8f1;text-decoration-thickness:1px}
+header,main,footer{width:min(1130px,90%);margin:auto}
+header,nav,.brand,.docTop,.line,.tools{display:flex;align-items:center}
+header{height:88px;justify-content:space-between}
+.brand{font-size:1.36rem;letter-spacing:-.05em;font-weight:750;gap:7px}
+.brand svg{height:35px;width:35px}
+nav{gap:20px}
+nav .primary,nav .secondary{font-size:.94rem;min-height:42px;padding:12px 17px}
+#language{font-size:.9rem;padding:9px 5px}
+.edition{background:var(--wash);padding:6px 12px;color:var(--blue);border-radius:8px;font-weight:bold}
+h1,h2,p{margin:0}
+h1,h2,strong{line-height:1.12}
+h1{font-size:clamp(3.2rem,5.25vw,4.72rem);line-height:1.01;letter-spacing:-.062em;text-wrap:balance;font-weight:700}
+:lang(ru) h1{font-size:clamp(2.6rem,4.4vw,4.15rem);line-height:1.05}
+h2{font-size:1.85rem;letter-spacing:-.045em}
+p,small,.meta{color:var(--sub)}
+small{font-size:.88rem;line-height:1.46;display:block}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:5%;align-items:center;padding:clamp(32px,5vw,76px) 0 clamp(56px,6vw,90px)}
+.intro{font-size:1.17rem;line-height:1.55;max-width:480px;margin:24px 0 32px}
+.drop{max-width:462px;display:flex;align-items:center;gap:20px;justify-content:center;border:1.5px dashed #91aae2;padding:19px;border-radius:18px;background:#ffffffa8;color:var(--sub)}
+.drop.over{background:var(--wash);border-color:var(--blue)}
+.privacy{display:flex;align-items:center;gap:7px;font-size:.92rem;color:var(--sub);margin:13px 0 28px}
+.privacy svg{width:17px}
+#error,form [role=status]{color:#a12739;margin-top:12px}
+.art{width:100%;aspect-ratio:1.06;position:relative;display:grid;place-items:center;container-type:inline-size;background:radial-gradient(#bacdf4 1px,transparent 1.3px) center/19px 19px;isolation:isolate;border-radius:38px;mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 94%,transparent);text-align:left}
+.art:hover{color:var(--ink)}
+.folder{position:absolute;background:linear-gradient(125deg,#2c5bd6 15%,#598eff 100%);inset:18% 9% 9% 10%;transform:rotate(-8deg);border-radius:5%;box-shadow:0 15px 25px #163c881a}
+.folder:before{content:"";position:absolute;background:#2c5bd6;top:-7%;height:13%;width:39%;border-radius:3cqw 6cqw 0 0;left:0}
+.mock{display:block;background:white;width:70%;position:absolute;top:7%;left:17%;padding:5.7% 6.3%;border-radius:3cqw;transform:rotate(5deg);box-shadow:0 18px 34px #14306826,0px 2px 3px #102f6326,inset 0 0 0 1px #cfdbf9;transition:transform .28s}
+.art:hover .mock{transform:rotate(2deg) translateY(-2%)}
+.docTop{justify-content:space-between;color:var(--sub);font-size:3cqw;font-weight:500}
+.docTop svg{width:6cqw;height:6cqw}
+.mock strong{display:block;font-size:5.6cqw;letter-spacing:-.05em;margin:1.5cqw 0 3cqw}
+.flow{display:flex;align-items:center;background:var(--bg);padding:2.6cqw 4cqw;border-radius:2cqw;margin:0 0 4cqw}
+.flow i{width:5.7cqw;height:5.7cqw;background:#fff;box-shadow:inset 0 0 0 .45cqw #7394e6;border-radius:1.35cqw}
+.flow i:first-child{border-radius:50%;background:#3d6ae6;box-shadow:none}
+.flow i:nth-child(5){transform:rotate(45deg) scale(.8);background:#ffd972;box-shadow:none}
+.flow b{height:.46cqw;flex:1;background:#9cb7f5}
+.line{border-top:1px solid #dfe6f5;gap:2.5cqw;font-size:3.3cqw;padding:1.65cqw 0}
+.docTop+.line{margin-top:1.6cqw}
+.line small{margin-left:auto;font-weight:400;font-size:2.75cqw}
+.app{width:5.3cqw;display:grid;place-items:center;border-radius:1.35cqw;aspect-ratio:1;font-size:2.9cqw;font-style:normal;font-weight:700;background:#d3f4e3;color:#0a6e52}
+.app1{color:#7044bc;background:#eee3ff}
+.app2{color:#bf3938;background:#ffded7}
+.final{font-size:3.1cqw;color:#12654d;padding-bottom:0}
+.final svg{background:#d3f4e3;width:5.3cqw;height:5.3cqw;padding:.7cqw;border-radius:50%}
+.tab{position:absolute;right:3%;bottom:21%;background:#ffde7a;color:#533c0a;transform:rotate(-7deg);border-radius:1cqw;padding:1.5cqw 3cqw;box-shadow:0 4px 8px #352a0722;font-size:2.9cqw}
+.faq,.plan{display:grid;grid-template-columns:36% auto;border-top:1px solid var(--line);padding:44px 0 60px}
+summary{display:flex;justify-content:space-between;align-items:center;font-weight:600;gap:10px;padding:18px 0;font-size:1.06rem}
+summary::-webkit-details-marker{display:none}
+details[open] svg{transform:rotate(45deg)}
+details:not(:last-child){border-bottom:1px solid var(--line)}
+details p{padding:0 24px 20px 0}
+.faq>div{margin-top:-15px}
+.plan{grid-template-columns:1fr auto;gap:12%;align-items:center;border:0;padding:40px 5%;background:#e2ecff;border-radius:26px}
+.plan p{margin-top:12px;max-width:640px}
+.plan div+div{text-align:center}
+.plan small,form small{margin-top:8px}
+footer{padding:48px 0;font-size:.875rem;color:var(--sub)}
+dialog{background:white;border:0;color:var(--ink);border-radius:24px;padding:42px 32px 32px;width:min(460px,94%);box-shadow:0 20px 90px #0f244653}
+dialog::backdrop{background:#0d214b70}
+.close{position:absolute;top:15px;right:16px;padding:5px}
+dialog p{margin:14px 0}
+.price{color:var(--blue);font-weight:600}
+label{display:block;font-size:.92rem;font-weight:600;margin:18px 0 8px}
+input:not([type=checkbox]):not([hidden]),textarea{margin-top:5px;display:block;width:100%;background:white;border:1px solid #aebede;border-radius:8px;padding:10px;font-size:1rem;font-weight:400}
+.tick,.item{display:flex;gap:12px;align-items:flex-start}
+.tick{font-weight:500;margin-block:16px}
+input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px;flex-shrink:0;margin:3px 0 0}
+form button,aside .primary,aside .secondary{width:100%}
+.notice{color:#12654d!important;padding:14px;background:#e8fdf4;border-radius:8px}
+.editor{display:grid;grid-template-columns:minmax(255px,29%) 1fr;gap:5%;margin-top:24px;align-items:start}
+aside{padding:10px 0}
+aside .link{margin:0 0 25px}
+aside .tick{margin-bottom:5px}
+aside .primary,aside .secondary{margin-top:16px}
+aside details{padding:0 0 6px}
+.pitch{margin:30px 0 4px}
+#preview{min-width:0}
+article{background:white;border:1px solid #dee5f5;border-radius:16px;box-shadow:0 10px 30px #152d5909;padding:7%;overflow-wrap:anywhere}
+article h1,:lang(ru) article h1{font-size:2.4rem;line-height:1.18;margin:12px 0 10px;letter-spacing:-.048em}
+article h2{font-size:1.4rem;margin:30px 0 12px}
+.by{font-weight:650;color:var(--blue)}
+.meta,.fine{font-size:.92rem;line-height:1.65}
+.note{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:9px;margin:18px 0}
+.item{border-top:1px solid #dfe6f5;padding:12px 0;cursor:pointer;margin:0;font-size:1rem;break-inside:avoid}
+.item span{min-width:0;overflow-wrap:anywhere}
+.item strong{display:block;line-height:1.45;font-weight:600}
+.item small{font-weight:400;margin:4px 0}
+.item:has(:checked) strong{color:#14725c}
+.fine{margin-top:24px}
+.standalone{max-width:800px;padding:28px 0}
+.tools{justify-content:space-between;margin-bottom:20px}
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:32px}
+  .hero section{max-width:550px;margin:auto;width:100%}
+  .art{max-width:470px;margin:auto}
+  .faq,.plan,.editor{grid-template-columns:1fr;gap:32px}
+  .plan div+div{text-align:left}
+  .editor{margin-top:6px}
+}
+@media(max-width:560px){
+  header{height:74px}
+  nav{gap:8px}
+  nav .primary{font-size:.83rem;padding:9px 11px;min-height:39px}
+  .brand{gap:4px;font-size:1.1rem}
+  .brand svg{width:27px;height:27px}
+  h1,:lang(ru) h1{font-size:clamp(2.35rem,10.2vw,3.35rem)}
+  .intro{font-size:1.06rem;margin:20px 0 24px}
+  .drop{border:0;padding:0}
+  .drop span{display:none}
+  .drop button{width:100%}
+  .privacy{font-size:.88rem;margin-bottom:18px}
+  .hero{gap:16px;padding-bottom:36px}
+  .faq{padding:30px 0}
+  .plan{padding:26px 20px}
+  article h1,:lang(ru) article h1{font-size:1.85rem}
+  article{padding:6%}
+  h2{font-size:1.5rem}
+  dialog{padding:44px 24px 24px}
+}
+@media(max-width:370px){.brand svg{display:none}.brand{font-size:1rem}nav{gap:3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{margin:15mm}
+  header,footer,aside,.tools,dialog{display:none!important}
+  body{background:white}
+  main,.standalone,.editor,#app{display:block;margin:0;width:100%;max-width:none;padding:0}
+  article{border:0;padding:0;box-shadow:none}
+  article h1,:lang(ru) article h1{font-size:22pt}
+  article h2{break-after:avoid;font-size:14pt;margin:14pt 0 4pt}
+  .item{padding:5pt 0;font-size:11pt}
+  .item small,.meta,.fine{font-size:10pt}
+  .fine{margin-top:12pt}
+}
+</style></head><body><div id="app"><h1>Handoff Sheet for n8n</h1><p>Turn n8n workflows into setup guides for your clients. JavaScript is required to read JSON inside your browser.</p></div><input hidden id="file" type="file" accept=".json,application/json"><dialog aria-label="Studio"></dialog><script>const pro=false;
+function analyze(input, pro, lang='en', names=false) {
+  const t=(en,ru)=>lang==='ru'?ru:en;
+  function error(en,ru){throw new Error(t(en,ru))}
+  const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  const label=(x,f)=>typeof x==='string' && x.trim() ? x.trim().replace(/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,' ').slice(0,90):f;
+  const nice=x=>x.replace(/.*\./,'').replace(/OAuth2/gi,' OAuth2 ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[-_]+/g,' ').trim().replace(/\s+/g,' ').replace(/ Api$/i,'').replace(/\b(api|http|smtp|imap|crm|sql|ai|pdf)\b/gi,x=>x.toUpperCase()).replace(/^./,x=>x.toUpperCase()).slice(0,60);
+  const workflows=input.flatMap(x=>Array.isArray(x)?x:[x]);
+  if(!workflows.length || workflows.some(w=>!record(w)||!Array.isArray(w.nodes)||!w.nodes.length))
+    error('Choose an n8n export with a non-empty nodes list.','Нужен экспорт n8n с непустым массивом nodes.');
+  if(workflows.length>(pro?25:1)) error(pro?'Choose up to 25 workflows.':'Choose one workflow here. Studio combines up to 25.',pro?'Выберите до 25 сценариев.':'Выберите один сценарий. Studio объединяет до 25.');
+  if(workflows.reduce((n,w)=>n+w.nodes.length,0)>1500) error('Limit of 1,500 nodes per guide.','Не более 1500 узлов на документ.');
+  const accounts=new Map(), tasks=[], flows=[], counts=new Map();
+  const task=(what,where)=>tasks.push({what,where});
+  const scope=workflows.length>1;
+  let active=0,disabled=0;
+  workflows.forEach((w,i)=>{
+    const fallback=t('Workflow ','Сценарий ')+(i+1);
+    const name=names?label(w.name,fallback):fallback, prefix=scope?(i+1)+'. '+name+' / ':'';
+    const starts=[];
+    let used=0;
+    w.nodes.forEach((n,j)=>{
+      if(!record(n)||typeof n.type!=='string'||!n.type.trim()) error('A node is missing its type. Re-export the workflow.','У узла нет типа. Повторите экспорт сценария.');
+      if(n.disabled===true){disabled++;return}
+      if(n.type==='n8n-nodes-base.stickyNote') return;
+      used++;active++;
+      const kind=n.type.split('.').pop();
+      const service=/^[a-zA-Z0-9_-]+$/.test(kind)?nice(kind):t('Custom node','Свой узел');
+      const ref=prefix+(names?label(n.name,service):service)+' #'+(j+1);
+      const c=n.credentials??{}, p=record(n.parameters)?n.parameters:{};
+      if(!record(c)) error('Invalid credential references. Export from n8n again.','Неверный формат подключений. Повторите экспорт из n8n.');
+      const keys=Object.keys(c);
+      if(keys.length>40)error('Too many credential types in one node.','Слишком много типов подключений в узле.');
+      for(const type of keys){
+        const alias=/^[a-zA-Z0-9_-]{1,80}$/.test(type)?nice(type):t('Custom credential','Другое подключение');
+        const id=c[type]?.id;
+        // Only a stable, nonempty ID may merge two references. Never output the ID or account name.
+        const known=(typeof id==='string'&&id.trim())||typeof id==='number';
+        const k=JSON.stringify([type,known?String(id):null,known?null:[i,j]]);
+        if(!accounts.has(k)){
+          const num=1+(counts.get(alias)||0); counts.set(alias,num);
+          accounts.set(k,{alias:alias+' · '+num,where:[],unknown:!known});
+        }
+        accounts.get(k).where.push(ref);
+      }
+      if(/trigger$|^webhook$|^start$|^formTrigger$/i.test(kind)) starts.push(ref);
+      if(/^webhook$|^formTrigger$/i.test(kind)) task(t('Check the production URL and access settings.','Проверьте рабочий URL и настройки доступа.'),ref);
+      if(/scheduleTrigger|^cron$/i.test(kind)) task(t('Confirm timezone and run schedule.','Сверьте часовой пояс и расписание.'),ref);
+      if(/^executeWorkflow$|^toolWorkflow$/i.test(kind)) task(t('Select the target workflow in the new instance.','Выберите вызываемый сценарий на новом сервере.'),ref);
+      if(!n.type.startsWith('n8n-nodes-base.')&&!n.type.startsWith('@n8n/n8n-nodes-langchain.'))
+        task(t('Confirm this node package is available.','Проверьте наличие пакета узла.'),ref);
+      if(!keys.length && ((p.authentication&&p.authentication!=='none')||/^(slack|gmail|airtable|googleSheets|telegram|notion|postgres|hubspot|discord|microsoftExcel)(Trigger|Tool)?$/i.test(kind)))
+        task(t('No account reference found. Check authentication.','Нет ссылки на аккаунт. Проверьте авторизацию.'),ref);
+      if(kind==='httpRequest')task(t('Review the endpoint, headers and body before sharing.','Перед передачей проверьте адрес, заголовки и тело запроса.'),ref);
+      if(/^(code|function|functionItem)$/i.test(kind))task(t('Review code and external dependencies.','Проверьте код и зависимости.'),ref);
+      if(/\$(?:env|vars)\b/.test(JSON.stringify(p)))task(t('Recreate referenced environment or project variables.','Настройте переменные окружения или проекта.'),ref);
+    });
+    if(record(w.pinData)&&Object.keys(w.pinData).length)task(t('Remove pinned test data before sharing the workflow.','Уберите закреплённые тестовые данные до передачи сценария.'),name);
+    if(w.settings?.errorWorkflow)task(t('Reconnect the error workflow.','Подключите обработчик ошибок.'),name);
+    if(!used)error('A workflow has no enabled steps.','В одном из сценариев нет включённых рабочих узлов.');
+    flows.push({name,starts,used});
+  });
+  return {flows,accounts:[...accounts.values()],tasks,active,disabled};
+}
+if(typeof module!=='undefined') module.exports=analyze;
+
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('ru')?'ru':'en';
+const t=(en,ru)=>lang==='ru'?ru:en;
+const icons={
+  logo:'<rect x="3" y="5" width="13" height="16" rx="2" fill="#98aefa" stroke="none"/><rect x="7" y="2" width="14" height="17" rx="2.5" fill="#2453df" stroke="none"/><path d="m10.5 10 2.4 2.5 4.7-5" stroke="white" stroke-width="2.2"/>',
+  file:'<path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="M6 6l12 12M6 18 18 6"/>',
+  print:'<path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>'
+};
+const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
+const sample={name:'Lead intake',nodes:[
+  {type:'n8n-nodes-base.webhook',name:'Lead form'},
+  {type:'n8n-nodes-base.googleSheets',name:'Log lead',credentials:{googleSheetsOAuth2Api:{id:1}}},
+  {type:'n8n-nodes-base.if',name:'Check lead score'},
+  {type:'n8n-nodes-base.slack',name:'Alert sales',credentials:{slackApi:{id:2}}},
+  {type:'n8n-nodes-base.googleSheets',name:'Update status',credentials:{googleSheetsOAuth2Api:{id:1}}},
+  {type:'n8n-nodes-base.gmail',name:'Send welcome',credentials:{gmailOAuth2:{id:3}}}
+]};
+let raw=null, report, showNames=false, isExample=false, details={}, jobs={}, generation=0;
+function reset(){
+  generation++;raw=null;report=null;showNames=false;isExample=false;details={};jobs={};
+  render();window.scrollTo(0,0);
+}
+function ping(){}
+const priceButton=()=>'<button class="secondary offer">'+t('Studio edition','Версия Studio')+'</button>';
+function buy(){
+  const m=$('dialog');
+  m.innerHTML='<button class="close" aria-label="'+t('Close','Закрыть')+'">'+icon('close')+'</button><h2>Handoff Sheet Studio</h2><p class="price">'+t('Planned price of $35 per user, paid once.','Планируемая цена — $35 за пользователя, разовая покупка.')+'</p>'+
+    '<p>'+t('Need a single guide for multiple workflows? Studio groups shared accounts across up to 25 exports from the same instance. Add owners, notes and your studio name. Save an interactive HTML checklist or a Markdown file offline.','Нужна общая инструкция для нескольких сценариев? Studio объединяет подключения из 25 экспортов с одного сервера. Добавьте ответственных, комментарии и название студии. Сохраните интерактивный HTML или Markdown без интернета.')+'</p>'+
+    '<p><a href="https://pankov-d.github.io/handoff-sheet/sample-guide.html" target="_blank" rel="noopener noreferrer">'+t('Open an interactive sample','Открыть интерактивный пример')+'</a></p>'+
+    '<p>'+t('Request a launch notification through GitHub. Your username and request will be public. Leave out your email and workflow data. No payment or commitment.','Оставьте заявку на уведомление о старте через GitHub. Ник и заявка будут публичными. Не указывайте почту или данные сценария. Оплата не требуется, заявка ни к чему не обязывает.')+'</p>'+
+    '<a class="primary" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://github.com/pankov-d/handoff-sheet/issues/new?template=studio.yml">'+t('Open GitHub request form','Открыть форму GitHub')+'</a>';
+  $('.close').onclick=()=>m.close();m.showModal();
+}
+function hero(){
+  const head=pro?t('Build a client setup guide.','Соберите инструкцию для клиента.'):t('Hand off your n8n workflow.','Передайте сценарий n8n клиенту.');
+  const intro=pro?t('Choose up to 25 n8n exports from the same instance to map shared accounts and assign setup tasks.','Выберите до 25 экспортов n8n с одного сервера. Соберите общие подключения и назначьте ответственных.'):t('Turn a workflow JSON into a printable setup guide. Show your client which accounts to connect, where to use them and what to test.','Из файла JSON получится инструкция для печати. Клиент увидит, какие аккаунты подключить, в каких узлах их выбрать и что проверить.');
+  const rows=[['G','Google Sheets','2 '+t('nodes','узла')],['S','Slack','1 '+t('node','узел')],['M','Gmail','1 '+t('node','узел')]];
+  return '<div class="hero"><section><h1>'+head+'</h1><p class="intro">'+intro+'</p><div class="drop" id="drop"><button class="primary" id="choose">'+icon('file')+t(pro?'Choose JSON files':'Choose JSON file',pro?'Выбрать файлы JSON':'Выбрать файл JSON')+'</button><span>'+t('or drop here','или перетащите сюда')+'</span></div>'+
+    '<div class="privacy">'+icon('lock')+t('Your workflow stays in this browser.','Сценарий остаётся в этом браузере.')+'</div>'+
+    '<button class="link example">'+t('Try a sample workflow','Попробовать на примере')+'</button><div role="alert" id="error"></div></section>'+
+    '<button type="button" class="art example" aria-label="'+t('Open the sample','Открыть пример')+'"><span class="folder"></span><span class="mock">'+
+    '<span class="docTop">'+t('Client setup guide','Инструкция для клиента')+icon('logo')+'</span>'+
+    '<strong>'+t('Lead intake','Сбор заявок')+'</strong><span class="flow"><i></i><b></b><i></i><b></b><i></i><b></b><i></i></span>'+
+    '<span class="docTop">'+t('Accounts to connect','Подключения')+'</span>'+
+    rows.map((r,i)=>'<span class="line"><i class="app app'+i+'">'+r[0]+'</i>'+r[1]+'<small>'+r[2]+'</small></span>').join('')+
+    '<span class="line final">'+icon('check')+t('Test with a sample lead','Проверить на тестовой заявке')+'</span></span><span class="tab">'+t('Sample','Пример')+'</span></button></div>'+
+    '<section class="faq"><h2>'+t('Before you start','Перед началом')+'</h2><div>'+
+    [[t('Where do I find my JSON?','Где взять JSON?'),t('Open the workflow in n8n, use the three-dot menu and select Download. Use a workflow export, never a credentials export.','Откройте сценарий в n8n и выберите Download в меню с тремя точками. Нужен экспорт сценария. Не загружайте файл учётных данных.')],
+    [t('What goes into the guide?','Что попадёт в инструкцию?'),t('Enabled steps, credential types, selected setup checks and a test plan. Account names, IDs, raw settings and pinned values are left out. Step numbers follow JSON order. Review any labels you choose to show. The tool does not run or certify your workflow.','Активные узлы, типы подключений, подсказки для настройки и проверки. Имена аккаунтов, ID, параметры и тестовые данные не выводятся. Номера узлов идут в порядке JSON. Проверьте названия, если включили их. Программа не запускает сценарий и не гарантирует его работоспособность.')],
+    [t('What data leaves my browser?','Что отправляется на сервер?'),pro?t('The app and generated guides work offline. Share the guide only after checking visible names and notes.','Приложение и инструкции работают локально. Перед отправкой проверьте видимые названия и комментарии.'):t('The generator runs entirely in this tab. The page has no analytics. External links to GitHub open only when you follow them. Hosting providers may keep normal access logs.','Генератор работает в этой вкладке. На странице нет аналитики. Внешние ссылки на GitHub открываются по нажатию. Хостинг может вести обычные журналы доступа.')]]
+    .map(x=>'<details><summary>'+x[0]+icon('plus')+'</summary><p>'+x[1]+'</p></details>').join('')+'</div></section>';
+}
+
+function guide(){
+  const {flows,accounts,tasks,active,disabled}=report;
+  const steps=[
+    [t('Connect each account','Подключите аккаунты'),accounts.map((a,i)=>[a.alias+(jobs[i]?.trim()?' / '+jobs[i].trim():''),a.where.join(' · ')+(a.unknown?t(' · Verify this reference separately.',' · Проверьте это подключение отдельно.'):'')])],
+    [t('Review the setup','Проверьте настройки'),tasks.map(x=>[x.what,x.where])],
+    [t('Run a test','Проведите тест'),[
+      [t('Use a test destination and synthetic input.','Используйте тестовые данные и получателей.'),t('Keep live triggers off. Check for steps that send messages or change records.','Оставьте рабочие триггеры выключенными. Проверьте узлы отправки и записи.')],
+      ...flows.map(f=>[t('Test','Тест')+' · '+f.name,(f.starts.join(' · ')||t('Confirm the entry step.','Проверьте точку запуска.'))+' '+t('Check each branch and verify the result in the destination.','Пройдите каждую ветку и проверьте результат в месте назначения.')]),
+      [t('Agree on who handles failures.','Назначьте ответственного за сбои.'),t('Verify alert delivery. Get approval before enabling live runs.','Проверьте получение уведомлений. Согласуйте рабочий запуск.')]]]];
+  const title=details.title?.trim()||t('Client setup guide','Инструкция для клиента');
+  const brand=details.brand?.trim()||(pro?'n8n':'Handoff Sheet / n8n');
+  const sub=[t('Workflows','Сценарии')+' '+flows.length,t('Steps','Узлы')+' '+active,t('Accounts','Аккаунты')+' '+accounts.length,t('Disabled steps skipped','Пропущено выключенных')+' '+disabled].join('   ·   ');
+  const info=t('Numbers refer to positions in the JSON file. Verify access and settings in n8n.','Номера указывают на позиции в JSON. Проверьте доступы и параметры в n8n.');
+  const empty=t('No explicit account references found. Check any manual connections.','Явных ссылок на аккаунты нет. Проверьте ручные подключения.');
+  const note=details.note?.trim()||'';
+  const markup='<article><div class="by">'+h(brand)+'</div><h1>'+h(title)+'</h1><p class="meta">'+h(sub)+'</p>'+
+    (note?'<p class="note">'+h(note)+'</p>':'')+steps.map(([name,items],i)=> !items.length&&i?'':'<section><h2>'+name+'</h2>'+
+      (items.map(([a,b])=>'<label class="item"><input type="checkbox"><span><strong>'+h(a)+'</strong><small>'+h(b)+'</small></span></label>').join('')||'<p>'+empty+'</p>')+'</section>').join('')+
+    '<p class="fine">'+info+'</p></article>';
+  return {markup,steps,brand,sub,title,note,info,empty};
+}
+
+function view(){
+  let extras='';
+  
+   extras='<p class="pitch">'+t('For client work, Studio combines workflows, adds your branding and exports HTML and Markdown offline.','В Studio можно объединить сценарии, добавить название студии и выгрузить HTML и Markdown без интернета.')+'</p>'+priceButton(); 
+  return '<div class="editor"><aside><button id="back" class="link">'+t('Start over','Начать заново')+'</button><h2>'+t(isExample?'Sample workflow':'Your guide',isExample?'Пример сценария':'Ваша инструкция')+'</h2>'+
+    '<label class="tick"><input type="checkbox" id="names" '+(showNames?'checked':'')+'>'+t('Include workflow and node names','Показать названия сценариев и узлов')+'</label>'+
+    '<small>'+t('Review names for private information before sharing. Account names are omitted.','Перед отправкой проверьте названия на личные данные. Имена аккаунтов скрыты.')+'</small>'+
+    '<button id="print" class="secondary">'+icon('print')+t('Print / Save PDF','Печать / PDF')+'</button>'+extras+'</aside><div id="preview">'+guide().markup+'</div></div>';
+}
+function updatePreview(){
+  const states=$$('article input').map(x=>x.checked);
+  $('#preview').innerHTML=guide().markup;
+  $$('article input').forEach((el,i)=>el.checked=!!states[i]);
+}
+async function loadFiles(fileList) {
+  const files=Array.from(fileList);
+  if(!files.length)return;
+  const ticket=++generation;
+  try {
+    if(files.length>(pro?25:1)||files.reduce((s,f)=>s+f.size,0)>10*1024*1024)
+      throw Error(t('Choose up to '+(pro?25:1)+' JSON '+(pro?'files':'file')+', 10 MB total.','Лимит файлов JSON — '+(pro?25:1)+', размер до 10 МБ.'));
+    let parsed;
+    try{parsed=await Promise.all(files.map(async f=>JSON.parse((await f.text()).replace(/^\uFEFF/,''))))}
+    catch{throw Error(t('Could not read JSON. Choose an n8n workflow export.','Не удалось прочитать JSON. Выберите экспорт сценария n8n.'))}
+    if(ticket!==generation)return;
+    const r=analyze(parsed,pro,lang);
+    raw=parsed;report=r;showNames=false;isExample=false;
+    ping('import');render();window.scrollTo(0,0);
+  }catch(e){if(ticket===generation&&$('#error'))$('#error').textContent=e.message}
+}
+function render(){
+  document.documentElement.lang=lang;
+  if(raw)report=analyze(raw,pro,lang,showNames);
+  let action=pro?'<span class="edition">Studio</span>':'',extra='';
+  
+  action=priceButton();
+  extra='<a style="color:var(--blue)" href="https://github.com/pankov-d/handoff-sheet">'+t('Source and instructions on GitHub','Код и инструкция на GitHub')+'</a>';
+  $('#app').innerHTML='<header><button class="brand">'+icon('logo')+'Handoff Sheet</button><nav><button id="language" aria-label="'+t('Русский','English')+'">'+t('RU','EN')+'</button>'+action+'</nav></header><main>'+(raw?view():hero()+extra)+'</main><footer>'+t('Independent tool for n8n users. No affiliation with n8n.','Независимый инструмент для пользователей n8n. Не связан с компанией n8n.')+'</footer>';
+  $('.brand').onclick=reset;
+  $('#language').onclick=()=>{lang=lang==='en'?'ru':'en';render()};
+   $$('.offer').forEach(el=>el.onclick=buy); 
+  if(raw){
+    $('#back').onclick=reset;
+    $('#names').onchange=e=>{showNames=e.target.checked;report=analyze(raw,pro,lang,showNames);updatePreview()};
+    $('#print').onclick=()=>{ping('print');window.print()};
+    
+  }else{
+    $('#choose').onclick=()=>$('#file').click();
+    $$('.example').forEach(el=>el.onclick=()=>{generation++;isExample=true;raw=[sample];showNames=true;ping('example');render();window.scrollTo(0,0)});
+    $('#drop').ondragover=e=>{e.preventDefault();$('#drop').classList.add('over')};
+    $('#drop').ondragleave=()=>$('#drop').classList.remove('over');
+    $('#drop').ondrop=e=>{e.preventDefault();$('#drop').classList.remove('over');loadFiles(e.dataTransfer.files)};
+  }
+}
+$('#file').multiple=pro;
+$('#file').onchange=e=>{loadFiles(e.target.files);e.target.value=''};
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>e.preventDefault());
+render();
+ping('view');
+</script></body></html>
