@@ -28,6 +28,6 @@ For a bug report, include the browser, the node type and the unexpected behavior
 
 ## Optional Studio edition
 
-The separate offline edition combines up to 25 workflows from one instance and adds owners, custom headings, notes, interactive HTML and Markdown. Planned one-time price of US$35 per user. [Request a launch notification](https://github.com/pankov-d/handoff-sheet/issues/new?template=studio.yml) through a public GitHub issue. No charge or purchase commitment. Do not post an email address.
+[Handoff Sheet Studio for n8n](https://infantskull.gumroad.com/l/handoff-sheet-studio) combines up to 25 workflows from one instance. Assign owners, add your own heading and notes, then export an interactive HTML checklist or Markdown. The offline download costs US$35 once per user, plus any applicable taxes. You can use it for unlimited client projects.
 
 Independent project. No affiliation with n8n.
