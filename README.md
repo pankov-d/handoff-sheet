@@ -13,6 +13,15 @@ The tool groups credential references by type and ID. Missing IDs stay separate.
 
 ![A sample guide mapping two steps to a single Google Sheets account](example.png)
 
+## Sample handoff for a sales team
+
+Two workflows share one Google Sheets account and one Slack connection. The first records new leads. The second reminds the team about leads that have no owner. The sample shows which steps use each account and who will reconnect it. It also includes a test that exercises both workflows together.
+
+| Language | Client checklist | Editable text |
+| --- | --- | --- |
+| English | [Interactive guide](https://pankov-d.github.io/handoff-sheet/sample-guide.html) | [Markdown](sample-guide.md) |
+| Русский | [Интерактивная инструкция](https://pankov-d.github.io/handoff-sheet/sample-guide-ru.html) | [Markdown](sample-guide-ru.md) |
+
 ## Feedback
 
 For a bug report, include the browser, the node type and the unexpected behavior. Do not post private workflow files, account names, tokens or client details.
